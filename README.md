@@ -54,8 +54,8 @@ CARELINK aims to organize medical history in one centralized system, helping aut
 
 ## Team Members
 
-| Name | Role |
-|------|------|
+| Name | 
+|------|
 | Jowaireya Ahmed |
 | Aya Medhat |
 | Mostafa Nour Eldin | 
