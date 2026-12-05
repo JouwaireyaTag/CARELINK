@@ -1,0 +1,43 @@
+@* Role-based sidebar used by the signed-in layout (Guide mockups 2, 3, 5, 6). *@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var isAdmin = User.IsInRole(AppRoles.Admin);
+    var isDoctor = User.IsInRole(AppRoles.Doctor);
+    var isPatient = User.IsInRole(AppRoles.Patient);
+    var pending = ViewData["PendingCount"] as int? ?? 0;
+
+    string Active(string c, string? a = null) =>
+        string.Equals(controller, c, StringComparison.OrdinalIgnoreCase) &&
+        (a is null || string.Equals(action, a, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
+}
+<aside id="clSidebar" class="cl-sidebar @(isAdmin ? "is-admin" : "")">
+    <a class="cl-brand" asp-controller="Home" asp-action="Index"><span class="cl-brand-mark"><i class="bi bi-plus-lg"></i></span>CARELINK</a>
+
+    @if (isPatient)
+    {
+        <a class="cl-side-link @Active("Patient")" asp-controller="Patient" asp-action="Dashboard"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+        <a class="cl-side-link @Active("PatientProfile")" asp-controller="PatientProfile" asp-action="Index"><i class="bi bi-person"></i> My Profile</a>
+        <a class="cl-side-link @(Active("MedicalHistory") + Active("MedicalCondition") + Active("Allergy") + Active("Surgery") + Active("Medication"))" asp-controller="MedicalHistory" asp-action="Mine"><i class="bi bi-journal-medical"></i> Medical History</a>
+        <a class="cl-side-link @Active("MedicalVisit")" asp-controller="MedicalVisit" asp-action="Mine"><i class="bi bi-calendar2-check"></i> Visits</a>
+        <a class="cl-side-link @Active("AccessRequest")" asp-controller="AccessRequest" asp-action="Patient"><i class="bi bi-shield-check"></i> Access Requests @if (pending > 0) { <span class="badge rounded-pill">@pending</span> }</a>
+    }
+    else if (isDoctor)
+    {
+        <a class="cl-side-link @Active("Doctor")" asp-controller="Doctor" asp-action="Dashboard"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+        <a class="cl-side-link @Active("AccessRequest")" asp-controller="AccessRequest" asp-action="Doctor"><i class="bi bi-search"></i> Find Patient</a>
+    }
+    else if (isAdmin)
+    {
+        <a class="cl-side-link @Active("Admin", "Dashboard")" asp-controller="Admin" asp-action="Dashboard"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+        <a class="cl-side-link @Active("Admin", "Doctors")" asp-controller="Admin" asp-action="Doctors"><i class="bi bi-person-badge"></i> Doctors @if (pending > 0) { <span class="badge rounded-pill">@pending</span> }</a>
+        <a class="cl-side-link @Active("Admin", "Users")" asp-controller="Admin" asp-action="Users"><i class="bi bi-people"></i> Users &amp; Roles</a>
+        <a class="cl-side-link @Active("AuditLog")" asp-controller="AuditLog" asp-action="Index"><i class="bi bi-clipboard-data"></i> Audit Logs</a>
+    }
+
+    <div class="cl-side-spacer"></div>
+    <div class="small px-2 mb-2 text-white-50 text-truncate" title="@User.Identity?.Name">@User.Identity?.Name</div>
+    <form asp-controller="Account" asp-action="Logout" method="post">
+        <button type="submit" class="cl-side-link"><i class="bi bi-box-arrow-left"></i> Logout</button>
+    </form>
+</aside>

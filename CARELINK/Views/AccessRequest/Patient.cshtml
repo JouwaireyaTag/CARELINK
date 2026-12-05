@@ -11,10 +11,18 @@
 
 @if (Model.NewCode is not null)
 {
-    <div class="alert alert-success text-center">
-        <div>Access approved (@Model.NewCodeRequestId). Give this one-time code to your doctor:</div>
-        <div class="display-5 fw-bold font-monospace my-2" style="letter-spacing:.3em">@Model.NewCode</div>
-        <div class="small">It works once, for a few minutes. It will not be shown again.</div>
+    <div class="cl-center-card" style="max-width:520px">
+        <div class="cl-key">✅</div>
+        <h2 class="h5 fw-bold mt-2">Access approved</h2>
+        <p class="text-muted mb-0">Request @Model.NewCodeRequestId. Give this one-time code to your doctor:</p>
+        <div class="cl-code" dir="ltr">
+            @foreach (var digit in Model.NewCode)
+            {
+                <span>@digit</span>
+            }
+        </div>
+        <span class="badge text-bg-warning">Works once, for a few minutes</span>
+        <span class="badge text-bg-primary">Shown only now</span>
     </div>
 }
 

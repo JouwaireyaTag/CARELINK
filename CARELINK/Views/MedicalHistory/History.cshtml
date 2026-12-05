@@ -9,9 +9,9 @@
     @if (Model.IsDoctorView)
     {
         <div class="alert alert-success">
-            Access granted by patient · ends at
+            Access granted by patient Â· ends at
             @Model.AccessUntilUtc!.Value.ToLocalTime().ToString("HH:mm")
-            · every view is saved in the Audit Log
+            Â· every view is saved in the Audit Log
         </div>
     }
 
@@ -21,7 +21,7 @@
         Patient ID: @Model.PatientId
         @if (Model.Age is not null)
         {
-            <text> · @Model.Age years</text>
+            <text> Â· @Model.Age years</text>
         }
     </p>
 

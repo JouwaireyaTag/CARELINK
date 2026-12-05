@@ -1,11 +1,23 @@
 @model RegisterViewModel
 @{
     ViewData["Title"] = "Create account";
+    ViewData["Bare"] = true;
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-7 col-lg-6">
-        <h1 class="h3 mb-3">Create an account</h1>
+<div class="cl-auth">
+    <div class="cl-auth-side">
+        <a class="cl-brand mb-4" asp-controller="Home" asp-action="Index"><span class="cl-brand-mark"><i class="bi bi-plus-lg"></i></span>CARELINK</a>
+        <h1>Join CARELINK.</h1>
+        <p class="mt-3 opacity-75" style="max-width:420px">Patients keep their medical history in one place. Doctors get access only with the patient's approval, after an admin verifies their license.</p>
+        <ul>
+            <li><i class="bi bi-check-circle-fill"></i> You approve every access</li>
+            <li><i class="bi bi-check-circle-fill"></i> One-time verification codes</li>
+            <li><i class="bi bi-check-circle-fill"></i> Every view is recorded</li>
+        </ul>
+    </div>
+    <div class="cl-auth-main">
+    <div class="cl-auth-box">
+        <h2 class="h4 fw-bold mb-3">Create an account</h2>
 
         <form asp-action="Register" method="post" novalidate>
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
@@ -70,6 +82,7 @@
             <button type="submit" class="btn btn-primary w-100">Create account</button>
             <p class="text-center mt-3">Already have an account? <a asp-action="Login">Log in</a></p>
         </form>
+    </div>
     </div>
 </div>
 

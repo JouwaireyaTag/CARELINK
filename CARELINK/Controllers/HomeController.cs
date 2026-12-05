@@ -8,6 +8,13 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
+        // Signed-in users go straight to their own dashboard.
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            if (User.IsInRole(AppRoles.Admin)) return RedirectToAction("Dashboard", "Admin");
+            if (User.IsInRole(AppRoles.Doctor)) return RedirectToAction("Dashboard", "Doctor");
+            if (User.IsInRole(AppRoles.Patient)) return RedirectToAction("Dashboard", "Patient");
+        }
         return View();
     }
 

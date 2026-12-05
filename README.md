@@ -135,6 +135,38 @@ CARELINK/
 
 *The repository structure may change as development progresses.*
 
+## Run the project locally
+
+Requirements: .NET 10 SDK, SQL Server LocalDB (installed with Visual Studio), Git.
+
+1. **Create the database** (SSMS or `sqlcmd`), in this order, from `Database/Scripts/`:
+   1. `CARELINK_Version2.sql`
+   2. `CARELINK_V2_Seed_Data.sql` (optional demo data)
+   3. `CARELINK_V2_Auth_Patch.sql` (add `-I` when using `sqlcmd`)
+2. **Connection string**: `CARELINK/appsettings.json` points to `(localdb)\MSSQLLocalDB`, database `CARELINK_V2`. Change it only on your machine. Never commit real passwords.
+3. **Create the first admin** (stored in your user-secrets, not in git):
+   ```bash
+   cd CARELINK
+   dotnet user-secrets set "SeedAdmin:Email" "admin@carelink.local"
+   dotnet user-secrets set "SeedAdmin:Password" "<a strong password>"
+   ```
+4. **Run**: `dotnet run --project CARELINK` (or F5 in Visual Studio) and open the HTTPS address printed in the console.
+
+Seed-data users cannot log in (placeholder password hash). Register demo users from the site; use fictional data only.
+
+The page icons load from the Bootstrap Icons CDN, so the first run needs an internet connection.
+
+## Pages
+
+| Role | Start page | Other pages |
+|---|---|---|
+| Public | `/` landing | `/Account/Login`, `/Account/Register` |
+| Patient | `/Patient/Dashboard` | `/PatientProfile`, `/MedicalHistory/Mine`, `/MedicalCondition`, `/Allergy`, `/Surgery`, `/Medication`, `/MedicalVisit/Mine`, `/AccessRequest/Patient` |
+| Doctor | `/Doctor/Dashboard` | `/AccessRequest/Doctor` (find patient), `/AccessRequest/EnterCode/{id}`, `/MedicalHistory/View/{PatientId}`, `/MedicalVisit` |
+| Admin | `/Admin/Dashboard` | `/Admin/Doctors`, `/Admin/Users`, `/AuditLog` |
+
+The UI follows the colors and layout of the CARELINK Team Guide (Teal palette, sidebar dashboards). Details of the access flow are in [`docs/AUTH.md`](docs/AUTH.md).
+
 ## Data Source
 
 The project will use fictional sample records or a suitable, appropriately licensed and de-identified public dataset, if needed, for development and testing.
@@ -157,7 +189,7 @@ The system is an educational prototype and is not intended to replace profession
 
 ## Project Status
 
-**Status:** Proposal / Initial Development
+**Status:** Integrated build (backend + database + unified UI). Final manual testing is tracked in [`docs/TESTING.md`](docs/TESTING.md).
 
 Features and implementation details may change as the project progresses.
 

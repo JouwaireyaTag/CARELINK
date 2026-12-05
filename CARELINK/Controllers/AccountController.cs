@@ -142,9 +142,9 @@ public class AccountController(
     /// <summary>Each role's start page.</summary>
     private RedirectToActionResult RedirectToHome(Func<string, bool> isInRole)
     {
-        if (isInRole(AppRoles.Admin)) return RedirectToAction("Doctors", "Admin");
-        if (isInRole(AppRoles.Doctor)) return RedirectToAction("Doctor", "AccessRequest");
-        if (isInRole(AppRoles.Patient)) return RedirectToAction("Patient", "AccessRequest");
+        if (isInRole(AppRoles.Admin)) return RedirectToAction("Dashboard", "Admin");
+        if (isInRole(AppRoles.Doctor)) return RedirectToAction("Dashboard", "Doctor");
+        if (isInRole(AppRoles.Patient)) return RedirectToAction("Dashboard", "Patient");
         return RedirectToAction("Index", "Home");
     }
 }

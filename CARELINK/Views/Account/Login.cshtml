@@ -1,36 +1,55 @@
 @model LoginViewModel
 @{
     ViewData["Title"] = "Log in";
+    ViewData["Bare"] = true;
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-        <h1 class="h3 mb-3">Welcome back</h1>
+<div class="cl-auth">
+    <div class="cl-auth-side">
+        <a class="cl-brand mb-4" asp-controller="Home" asp-action="Index"><span class="cl-brand-mark"><i class="bi bi-plus-lg"></i></span>CARELINK</a>
+        <h1>One Patient.<br />One Trusted<br />Medical History.</h1>
+        <p class="mt-3 opacity-75" style="max-width:420px">Your health records in one safe place, shared with doctors only when you say yes.</p>
+        <ul>
+            <li><i class="bi bi-check-circle-fill"></i> You approve every access</li>
+            <li><i class="bi bi-check-circle-fill"></i> One-time verification codes</li>
+            <li><i class="bi bi-check-circle-fill"></i> Every view is recorded</li>
+        </ul>
+    </div>
+    <div class="cl-auth-main">
+        <div class="cl-auth-box">
+            <h2 class="h4 fw-bold mb-4">Welcome back</h2>
 
-        <form asp-action="Login" method="post" novalidate>
-            <input type="hidden" asp-for="ReturnUrl" />
-            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            @if (TempData["Message"] is string msg)
+            {
+                <div class="alert alert-success">@msg</div>
+            }
 
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" autocomplete="username" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
+            <form asp-action="Login" method="post" novalidate>
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
-                <input asp-for="Password" class="form-control" autocomplete="current-password" />
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control form-control-lg" autocomplete="username" placeholder="name@example.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
 
-            <div class="form-check mb-3">
-                <input asp-for="RememberMe" class="form-check-input" />
-                <label asp-for="RememberMe" class="form-check-label"></label>
-            </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control form-control-lg" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
 
-            <button type="submit" class="btn btn-primary w-100">Log in</button>
-            <p class="text-center mt-3">New here? <a asp-action="Register">Create an account</a></p>
-        </form>
+                <div class="form-check mb-3">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"></label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100">Login</button>
+                <p class="text-center mt-3 mb-0">New here? <a asp-action="Register" class="fw-semibold">Create an account</a></p>
+                <p class="text-center mt-2 mb-0"><a asp-controller="Home" asp-action="Index" class="small text-muted">&larr; Back to home</a></p>
+            </form>
+        </div>
     </div>
 </div>
 

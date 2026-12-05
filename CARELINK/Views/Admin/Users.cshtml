@@ -1,0 +1,51 @@
+@model AdminUsersViewModel
+@{
+    ViewData["Title"] = "Users & Roles";
+}
+
+<div class="cl-page-head">
+    <div>
+        <h1>Users &amp; Roles</h1>
+        <div class="text-muted small">Each account has exactly one role: Patient, Doctor or Admin. Roles are fixed at registration; here you can block or unblock accounts.</div>
+    </div>
+</div>
+
+<div class="cl-stats">
+    <div class="cl-stat"><div class="n">@Model.Patients</div><div class="l">Patients</div></div>
+    <div class="cl-stat"><div class="n">@Model.Doctors</div><div class="l">Doctors</div></div>
+    <div class="cl-stat"><div class="n">@Model.Admins</div><div class="l">Admins</div></div>
+    <div class="cl-stat"><div class="n">@Model.Users.Count</div><div class="l">Total accounts</div></div>
+</div>
+
+<div class="cl-panel">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var u in Model.Users)
+            {
+                <tr>
+                    <td>@u.UserId</td>
+                    <td>@(u.DisplayName ?? "—")</td>
+                    <td>@u.Email</td>
+                    <td><span class="badge text-bg-light border">@u.Role</span></td>
+                    <td>
+                        @if (u.IsBlocked) { <span class="badge text-bg-danger">Blocked</span> }
+                        else { <span class="badge text-bg-success">Active</span> }
+                    </td>
+                    <td class="text-end">
+                        @if (u.Role != AppRoles.Admin)
+                        {
+                            <form asp-action="SetBlocked" method="post" class="d-inline">
+                                <input type="hidden" name="userId" value="@u.UserId" />
+                                <input type="hidden" name="blocked" value="@((!u.IsBlocked).ToString().ToLower())" />
+                                <button type="submit" class="btn btn-sm @(u.IsBlocked ? "btn-outline-primary" : "btn-outline-danger")">@(u.IsBlocked ? "Unblock" : "Block")</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

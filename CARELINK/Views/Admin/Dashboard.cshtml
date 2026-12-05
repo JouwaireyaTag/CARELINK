@@ -1,0 +1,88 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin dashboard";
+}
+
+<div class="cl-page-head">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <div class="text-muted small">System overview</div>
+    </div>
+    <div class="cl-avatar is-admin">A</div>
+</div>
+
+<div class="cl-stats">
+    <div class="cl-stat"><div class="n">@Model.Users</div><div class="l">Users</div></div>
+    <div class="cl-stat warn"><div class="n">@Model.PendingDoctors</div><div class="l">Pending doctors</div></div>
+    <div class="cl-stat"><div class="n">@Model.ActiveGrants</div><div class="l">Active grants</div></div>
+    <div class="cl-stat"><div class="n">@Model.AuditEntries.ToString("N0")</div><div class="l">Audit entries</div></div>
+</div>
+
+<div class="cl-panel">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Doctors waiting for approval</h2>
+        <a asp-action="Doctors" class="small">See all</a>
+    </div>
+    @if (Model.Pending.Count == 0)
+    {
+        <p class="cl-empty mb-0">No doctors waiting.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Name</th><th>Specialty</th><th>License No.</th><th></th></tr></thead>
+                <tbody>
+                @foreach (var d in Model.Pending)
+                {
+                    <tr>
+                        <td>Dr. @d.FullName<div class="small text-muted">@d.Email</div></td>
+                        <td>@d.Specialty</td>
+                        <td>@d.LicenseNumber</td>
+                        <td class="text-nowrap text-end">
+                            <form asp-action="ApproveDoctor" method="post" class="d-inline">
+                                <input type="hidden" name="doctorId" value="@d.DoctorId" />
+                                <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                            </form>
+                            <form asp-action="RejectDoctor" method="post" class="d-inline"
+                                  onsubmit="return confirm('Reject and block this doctor account?');">
+                                <input type="hidden" name="doctorId" value="@d.DoctorId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<div class="cl-panel">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Latest audit log</h2>
+        <a asp-controller="AuditLog" asp-action="Index" class="small">See all</a>
+    </div>
+    @if (Model.LatestLogs.Count == 0)
+    {
+        <p class="cl-empty mb-0">No audit entries yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Time</th><th>User</th><th>Action</th></tr></thead>
+                <tbody>
+                @foreach (var log in Model.LatestLogs)
+                {
+                    <tr>
+                        <td class="text-nowrap">@log.LoggedAt.ToLocalTime().ToString("MM-dd HH:mm")</td>
+                        <td>@(log.User?.UserName ?? log.UserId ?? "System")</td>
+                        <td>@log.Action</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

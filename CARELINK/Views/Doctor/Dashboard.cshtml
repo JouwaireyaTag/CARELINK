@@ -1,0 +1,63 @@
+@model DoctorDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var initial = string.IsNullOrWhiteSpace(Model.Doctor.FullName) ? "D" : Model.Doctor.FullName.Trim()[0].ToString().ToUpper();
+}
+
+<div class="cl-page-head">
+    <div>
+        <h1>Dr. @Model.Doctor.FullName</h1>
+        <div class="text-muted small">@Model.Doctor.Specialty · Verified ✓ · @Model.Doctor.DoctorId</div>
+    </div>
+    <div class="cl-avatar is-doctor">@initial</div>
+</div>
+
+<div class="cl-stats">
+    <div class="cl-stat"><div class="n">@Model.TotalRequests</div><div class="l">Total requests</div></div>
+    <div class="cl-stat warn"><div class="n">@Model.PendingRequests</div><div class="l">Waiting for patient</div></div>
+    <div class="cl-stat"><div class="n">@Model.WaitingForCode</div><div class="l">Ready for code</div></div>
+    <div class="cl-stat"><div class="n">@Model.ActiveAccess</div><div class="l">Active access</div></div>
+</div>
+
+<div class="cl-panel">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Recent access requests</h2>
+        <a asp-controller="AccessRequest" asp-action="Doctor" class="btn btn-primary btn-sm"><i class="bi bi-search me-1"></i> Find patient</a>
+    </div>
+    @if (Model.Recent.Count == 0)
+    {
+        <p class="cl-empty mb-0">No requests yet. Search a Patient ID to request access.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Patient</th><th>Sent</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                @foreach (var r in Model.Recent)
+                {
+                    <tr>
+                        <td>@r.PatientId</td>
+                        <td>@r.CreatedAt.ToLocalTime().ToString("g")</td>
+                        <td><partial name="~/Views/AccessRequest/_AccessStatus.cshtml" model="r" /></td>
+                        <td>
+                            @if (r.AccessActive)
+                            {
+                                <a asp-controller="MedicalHistory" asp-action="View" asp-route-id="@r.PatientId" class="btn btn-sm btn-accent">Open file</a>
+                            }
+                            else if (r.WaitingForCode)
+                            {
+                                <a asp-controller="AccessRequest" asp-action="EnterCode" asp-route-id="@r.RequestId" class="btn btn-sm btn-accent">Enter code</a>
+                            }
+                            else if (r.Status == AccessRequestStatus.Pending)
+                            {
+                                <span class="text-muted small">Waiting for patient</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -90,9 +90,8 @@ public class AccessRequestController(
 
         TempData["Message"] = $"Access to {result.PatientId} granted until " +
                               $"{result.AccessExpiresAt!.Value.ToLocalTime():HH:mm}.";
-        // Member 4's medical-history page goes here when it exists, e.g.
-        // return RedirectToAction("View", "MedicalHistory", new { id = result.PatientId });
-        return RedirectToAction(nameof(Doctor));
+        // Correct code: open the patient's file straight away (backend re-checks access there).
+        return RedirectToAction("View", "MedicalHistory", new { id = result.PatientId });
     }
 
     // ================= Patient =================

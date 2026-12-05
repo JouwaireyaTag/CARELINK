@@ -1,0 +1,91 @@
+@model PatientDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["PendingCount"] = Model.Pending.Count;
+    var initial = string.IsNullOrWhiteSpace(Model.Patient.FullName) ? "P" : Model.Patient.FullName.Trim()[0].ToString().ToUpper();
+}
+
+<div class="cl-page-head">
+    <div>
+        <h1>Welcome, @Model.Patient.FullName</h1>
+        <div class="text-muted small">Patient ID: <strong>@Model.Patient.PatientId</strong>. Give this ID to your doctor.</div>
+    </div>
+    <div class="cl-avatar">@initial</div>
+</div>
+
+<div class="cl-stats">
+    <a class="cl-stat text-decoration-none" asp-controller="MedicalCondition" asp-action="Index"><div class="n">@Model.Conditions</div><div class="l">Conditions</div></a>
+    <a class="cl-stat text-decoration-none" asp-controller="Allergy" asp-action="Index"><div class="n">@Model.Allergies</div><div class="l">Allergies</div></a>
+    <a class="cl-stat text-decoration-none" asp-controller="Medication" asp-action="Index"><div class="n">@Model.Medications</div><div class="l">Medications</div></a>
+    <a class="cl-stat text-decoration-none" asp-controller="MedicalVisit" asp-action="Mine"><div class="n">@Model.Visits</div><div class="l">Visits</div></a>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="cl-panel">
+            <h2><i class="bi bi-bell me-1"></i> Pending access requests</h2>
+            @if (Model.Pending.Count == 0)
+            {
+                <p class="cl-empty mb-0">No pending requests.</p>
+            }
+            @foreach (var r in Model.Pending)
+            {
+                <div class="cl-pending">
+                    <strong>Dr. @r.DoctorName</strong> · @r.DoctorSpecialty
+                    <div class="small text-muted mb-2">is requesting access to your medical history · @r.CreatedAt.ToLocalTime().ToString("g")</div>
+                    <form asp-controller="AccessRequest" asp-action="Approve" asp-route-id="@r.RequestId" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                    </form>
+                    <form asp-controller="AccessRequest" asp-action="Reject" asp-route-id="@r.RequestId" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+                    </form>
+                </div>
+            }
+
+            <h2 class="mt-4"><i class="bi bi-unlock me-1"></i> Active access</h2>
+            @if (Model.ActiveAccess.Count == 0)
+            {
+                <p class="cl-empty mb-0">No doctor has access right now.</p>
+            }
+            else
+            {
+                <table class="table align-middle mb-0">
+                    <thead><tr><th>Doctor</th><th>Expires</th><th></th></tr></thead>
+                    <tbody>
+                    @foreach (var r in Model.ActiveAccess)
+                    {
+                        <tr>
+                            <td>Dr. @r.DoctorName</td>
+                            <td>@r.AccessExpiresAt!.Value.ToLocalTime().ToString("HH:mm")</td>
+                            <td class="text-end">
+                                <form asp-controller="AccessRequest" asp-action="Revoke" asp-route-id="@r.RequestId" method="post">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Revoke</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="cl-panel">
+            <h2><i class="bi bi-clock-history me-1"></i> Recent activity</h2>
+            @if (Model.Activity.Count == 0)
+            {
+                <p class="cl-empty mb-0">Nothing yet.</p>
+            }
+            else
+            {
+                <ul class="cl-activity">
+                    @foreach (var a in Model.Activity)
+                    {
+                        <li>@a.Text<small>@a.WhenUtc.ToLocalTime().ToString("g")</small></li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+</div>
