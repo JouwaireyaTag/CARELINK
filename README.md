@@ -202,8 +202,11 @@ Features and implementation details may change as the project progresses.
 ## Instructor
 
 **Instructor:** Ayed Ali
+
 **Company:** YAT
+
 **Program:** Digital Egypt Pioneers Initiative (DEPI)  
+
 **Track:** Full Stack .NET Web Development  
 **Project Type:** Capstone Project
 
