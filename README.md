@@ -98,10 +98,6 @@ CARELINK aims to organize medical history in one centralized system, helping aut
 - Completion of testing for the main system functionalities.
 - Completion of project documentation and final deliverables within the planned timeline.
 
-## Instructor
-
-**Instructor:** Ayed Ali
-
 ## Project Files
 
 This repository contains the CARELINK project source code and related documentation.
@@ -203,7 +199,10 @@ Features and implementation details may change as the project progresses.
 - Integration with external healthcare systems, subject to feasibility and appropriate approvals.
 
 ---
+## Instructor
 
+**Instructor:** Ayed Ali
+**Company:** YAT
 **Program:** Digital Egypt Pioneers Initiative (DEPI)  
 **Track:** Full Stack .NET Web Development  
 **Project Type:** Capstone Project
