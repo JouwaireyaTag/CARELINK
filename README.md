@@ -199,16 +199,12 @@ Features and implementation details may change as the project progresses.
 - Integration with external healthcare systems, subject to feasibility and appropriate approvals.
 
 ---
-## Instructor
 
-**Instructor:** Ayed Ali
-
-**Company:** YAT
-
-**Program:** Digital Egypt Pioneers Initiative (DEPI)  
-
-**Track:** Full Stack .NET Web Development  
-**Project Type:** Capstone Project
+**Instructor:** Ayed Ali  
+**Company:** YAT  
+**Program:** Digital Egypt Pioneers Initiative (DEPI)    
+**Track:** Full Stack .NET Web Development   
+**Project Type:** Capstone Project  
 
 ## Disclaimer
 
